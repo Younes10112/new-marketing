@@ -1,0 +1,48 @@
+<div class="hero-section">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="main-heading">Find Everything You Need</h1>
+        <p class="sub-heading">Shop Smart, Shop Easy</p>
+        
+        <!-- <form [formGroup]="searchForm" class="search-container" (ngSubmit)="onSearch()">
+          <div class="search-input-wrapper">
+            <input type="text"
+                   formControlName="searchQuery"
+                   class="search-input"
+                   placeholder="What are you looking for?"
+                   aria-label="Search products"
+                   >
+            
+            <button type="button" 
+                    class="clear-button" 
+                    *ngIf="searchForm.get('searchQuery')?.value"
+                    (click)="clearSearch()"
+                    aria-label="Clear search">
+              <i class="fas fa-times"></i>
+            </button>
+            
+            <button type="submit" 
+                    class="search-button"
+                    aria-label="Submit search">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+  
+          <mat-autocomplete #auto="matAutocomplete">
+            <mat-option *ngFor="let suggestion of filteredSuggestions | async" [value]="suggestion">
+              {{ suggestion }}
+            </mat-option>
+          </mat-autocomplete>
+        </form> -->
+  
+        <div class="quick-links">
+          <button *ngFor="let category of popularCategories"
+                  class="category-pill"
+                  (click)="selectCategory(category)">
+            {{ category }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
