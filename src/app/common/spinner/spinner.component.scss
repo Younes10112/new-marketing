@@ -1,0 +1,115 @@
+// body {
+//     margin: 0;
+//     padding: 0;
+//     box-sizing: border-box;
+//     height: 100vh;
+//     width: 100vw;
+//   }
+  
+//   .container {
+//     background-color: #292a2c;
+//     width: 100%;
+//     height: 100%;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     flex-direction: column;
+//   }
+  
+//   .loader {
+//     border: 12px double #ff1783;
+//     animation: spin 2s ease-in-out infinite;
+//   }
+  
+//   @keyframes spin {
+//     0% {
+//       border-radius: 12%;
+//       transform: rotate(0deg);
+//       width: 88px;
+//       height: 88px;
+//       margin-bottom: 12px;
+//     }
+    
+//     50% {
+//       border-radius: 50%;
+//       width: 100px;
+//       height: 100px;
+//       margin-bottom: 0;
+//     }
+    
+//     100% {
+//       transform: rotate(360deg);
+//       border-radius: 12%;
+//       width: 88px;
+//       height: 88px;
+//       margin-bottom: 12px;
+//     }
+//   }
+  
+//   p {
+//     color: #fafafa;
+//     font-family: courier;
+//     font-size: 20px;
+//     margin-top: 30px;
+//     margin-left: 5px;
+//   }
+
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100vh;
+    width: 100vw;
+}
+
+.container {
+    // background-color: #292a2c;
+    background-color: var(--surface-ground);
+    width: 100%;
+    height: 43rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    .loader {
+        // font-size: 100px;
+        // border: 12px double #ff1783;
+        border: 12px double var(--primary-color);
+        animation: spin 2s ease-in-out infinite;
+    }
+
+    p {
+        // color: #fafafa;
+        font-family: courier;
+        font-size: 20px;
+        margin-top: 30px;
+        margin-left: 5px;
+    }
+}
+
+@keyframes spin {
+    0% {
+        border-radius: 12%;
+        transform: rotate(0deg);
+        width: 130px;
+        height: 130px;
+        margin-bottom: 12px;
+    }
+
+    50% {
+        border-radius: 50%;
+        width: 130px;
+        height: 130px;
+        margin-bottom: 0;
+    }
+
+    100% {
+        transform: rotate(360deg);
+        border-radius: 12%;
+        width: 130px;
+        height: 130px;
+        margin-bottom: 12px;
+    }
+}
