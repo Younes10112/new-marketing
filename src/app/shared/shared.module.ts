@@ -31,17 +31,19 @@ import { KeyFilterModule } from 'primeng/keyfilter';
 import { ToolbarModule } from 'primeng/toolbar';
 import { TagModule } from 'primeng/tag';
 // others
-import { DataViewModule } from 'primeng/dataview';
 import { DataView } from 'primeng/dataview';
 import { ButtonModule } from 'primeng/button';
 import { Tag } from 'primeng/tag';
+import { CommonModule } from '@angular/common';
+import { Breadcrumb } from 'primeng/breadcrumb';
 @NgModule({
   declarations: [],
   imports: [
-    DataViewModule,
+    CommonModule,
     DataView,
     ButtonModule,
-    Tag
+    Tag,
+    Breadcrumb,
     // FormsModule,
     // TableModule,
     // MessagesModule,
@@ -74,10 +76,11 @@ import { Tag } from 'primeng/tag';
   ],
   providers: [],
   exports: [
-    DataViewModule,
+    CommonModule,
     DataView,
     ButtonModule,
-    Tag
+    Tag,
+    Breadcrumb,
   ],
 })
 export class SharedModule {}

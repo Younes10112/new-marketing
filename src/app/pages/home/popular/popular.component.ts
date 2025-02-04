@@ -52,8 +52,8 @@ export class PopularComponent implements OnInit {
   //   ];
     ngOnInit(): void {
       this.fetchData();
-      this.translateProducts('ar',this.p);
-      console.log('ppp',this.p)
+      // this.translateProducts('ar',this.p);
+      // console.log('ppp',this.p)
     }
     fetchData(){
   this.apiService._prepareUrl(ModulesNames.products);
