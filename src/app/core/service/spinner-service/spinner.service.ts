@@ -7,8 +7,16 @@ import { BehaviorSubject, Subject } from 'rxjs';
 export class SpinnerService {
   private _spinnerVisibility: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   spinnerVisibility$ = this._spinnerVisibility.asObservable();
-  constructor() {}
+  private onlineStatus = new BehaviorSubject<boolean>(navigator.onLine);
+  onlineStatus$ = this.onlineStatus.asObservable();
+  constructor() {
+    window.addEventListener('online', () => this.updateStatus(true));
+    window.addEventListener('offline', () => this.updateStatus(false));
+  }
   showSpinner(value: boolean) {
     this._spinnerVisibility.next(value);
+  }
+  private updateStatus(status: boolean) {
+    this.onlineStatus.next(status);
   }
 }

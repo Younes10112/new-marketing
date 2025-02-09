@@ -40,4 +40,20 @@ export class ApiService {
         })
       );
   }
+  getById(id : string): Observable<any> {
+    return this._httpClient
+      .get<any>(`${this.mainUrl}/${id}`)
+      .pipe(
+        map((response) => {
+          return response;
+        })
+      )
+      .pipe(
+        catchError<any, any>((response: any) => {
+          return throwError(response.error);
+        })
+      );
+  }
+
 }
+  
