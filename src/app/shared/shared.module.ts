@@ -36,6 +36,7 @@ import { ButtonModule } from 'primeng/button';
 import { Tag } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
 import { Breadcrumb } from 'primeng/breadcrumb';
+import { Select } from 'primeng/select';
 @NgModule({
   declarations: [],
   imports: [
@@ -44,7 +45,8 @@ import { Breadcrumb } from 'primeng/breadcrumb';
     ButtonModule,
     Tag,
     Breadcrumb,
-    // FormsModule,
+    Select,
+    FormsModule,
     // TableModule,
     // MessagesModule,
     // MessageModule,
@@ -76,11 +78,13 @@ import { Breadcrumb } from 'primeng/breadcrumb';
   ],
   providers: [],
   exports: [
+    FormsModule,
     CommonModule,
     DataView,
     ButtonModule,
     Tag,
     Breadcrumb,
+    Select,
   ],
 })
 export class SharedModule {}
