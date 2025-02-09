@@ -5,12 +5,14 @@ import { ButtonModule } from 'primeng/button';
 import { ApiService } from '../../../core/service/api-service/api.service';
 import { ModulesNames } from '../../../core/model/enums.model';
 import { TranslationService } from '../../../core/service/translation-service/translation.service';
+import { Product } from '../../../core/model/product.model';
+import { RouterLink } from '@angular/router';
 
  
 @Component({
   selector: 'app-popular',
   standalone: true,
-  imports: [CommonModule,ButtonModule],
+  imports: [CommonModule,ButtonModule,RouterLink],
   templateUrl: './popular.component.html',
   styleUrl: './popular.component.scss'
 })
@@ -20,10 +22,7 @@ export class PopularComponent implements OnInit {
   disable : boolean = false;
   color1: string = 'Bluegray';
   disabledProductIndices: Set<number> = new Set();
-  data : any[] = [];
-  p : any[] =[
-    {id: 1, title: 'Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops', price: 109.95, description: 'Your perfect pack for everyday use and walks in th…to 15 inches) in the padded sleeve, your everyday', category: "men's clothing"} ,
-  ]
+  data : Product[] = [];
   // products =  [
   //   {
   //     price: '$140.00',

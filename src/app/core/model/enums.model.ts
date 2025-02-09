@@ -3,4 +3,5 @@ export enum ModulesNames {
 }
 export enum SectionsNames{
     categories = "categories",
+    category = "category",
 } 
