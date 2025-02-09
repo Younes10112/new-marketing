@@ -4,9 +4,15 @@
     height: 89vh;
     min-height: 600px;
     // background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8') center/cover no-repeat;
-    background: url('/picture/banner/banner.jpeg') center/cover no-repeat;
+
+    // background: url('/picture/banner/banner.jpeg') center/cover no-repeat;
+    background: #f0f0f0;
     overflow: hidden;
     // border-radius: 15px;
+    &.loaded {
+      background: url('/picture/banner/banner.jpeg') center/cover no-repeat;
+  }
+  
   }
   
   .hero-overlay {

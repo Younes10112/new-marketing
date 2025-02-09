@@ -30,7 +30,7 @@ export class BannerComponent {
     "Smart Watches",
     "Cameras"
   ];
-
+  isLoaded = false;
   constructor(private fb: FormBuilder) {
     this.searchForm = this.fb.group({
       searchQuery: [""]
@@ -38,6 +38,7 @@ export class BannerComponent {
   }
 
   ngOnInit() {
+    this.preloadImage('/picture/banner/banner.jpeg');
     this.fetchCategories();
     this.filteredSuggestions = this.searchForm.get("searchQuery")!.valueChanges.pipe(
       startWith(""),
@@ -56,6 +57,13 @@ export class BannerComponent {
         console.log("Error Fetching Data",err)
       },
     })
+  }
+  preloadImage(src: string) {
+    const img = new Image();
+    img.src = src;
+    img.onload = () => {
+      this.isLoaded = true; // Set loaded state to true when the image is ready
+    };
   }
   private _filter(value: string): string[] {
     const filterValue = value.toLowerCase();
