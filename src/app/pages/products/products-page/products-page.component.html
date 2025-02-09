@@ -1,113 +1,57 @@
-<!-- <div class="m-3">
-    <p-dataview #dv [value]="products()">
-        <ng-template #list let-items>
-            <div class="grid grid-nogutter">
-                <div class="col-12 card" *ngFor="let item of items; let first = first">
-                    <div class="flex flex-column my-3 gap-2 sm:flex-row sm:align-items-center p-4 gap-3"
-                    [ngClass]="{ 'border-t border-surface-200 dark:border-surface-700': !first }">
-                        <div class="md:w-40 relative">
-                            <img
-                                class="block xl:block mx-auto rounded-border w-full h-6rem"
-                                [src]="item.image"
-                                [alt]="item.title"
-                            />
-                            <p-tag
-                                [value]="item.inventoryStatus"
-                                [severity]="'info'"
-                                class="absolute"
-                                styleClass="dark:!bg-surface-900"
-                                [style.left.px]="4"
-                                [style.top.px]="4"
-                            />
-                        </div>
-                        <div class="flex flex-column md:flex-row justify-content-between md:align-items-center flex-1 gap-4">
-                            <div class="flex flex-row md:flex-column justify-content-between align-items-start gap-2">
-                                <div>
-                                    <span class="font-medium text-secondary text-sm">{{ item.category }}</span>
-                                    <div class="text-lg font-medium text-surface-900 dark:text-surface-0 mt-2">{{ item.title }}</div>
-                                </div>
-                                <div class="bg-surface-100 dark:bg-surface-700 p-1" style="border-radius: 30px">
-                                    <div
-                                        class="bg-surface-0 dark:bg-surface-900 flex items-center gap-2 justify-center py-1 px-2"
-                                        style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)"
-                                    >
-                                        <span class="text-surface-900 dark:text-surface-0 font-medium text-sm">{{
-                                            item.rating.rate
-                                        }}</span>
-                                        <i class="pi pi-star-fill text-yellow-500"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-column md:align-items-end gap-5">
-                                <span class="text-xl font-semibold text-surface-900 dark:text-surface-0">{{
-                                    '$' + item.price
-                                }}</span>
-                                <div class="flex flex-row-reverse md:flex-row gap-2">
-                                    <p-button icon="pi pi-heart" [outlined]="true" />
-                                    <p-button
-                                        icon="pi pi-shopping-cart"
-                                        class="flex-auto md:flex-initial whitespace-nowrap"
-                                        label="Buy Now"
-                                        [disabled]="item.inventoryStatus === 'OUTOFSTOCK'"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </ng-template>
-    </p-dataview>
+<!-- <div class="mt-2 px-7">
+    <p-breadcrumb styleClass="max-w-full surface-ground" [model]="items" [home]="home" />
 </div> -->
-<div class="p-5 px-7 my-4">
-    <p-dataview #dv layout="grid" [value]="products()">
-        <ng-template pTemplate="header">
-            <!-- <div class="flex justify-content-end">
-                <p-dataViewLayoutOptions [layout]="layout" />
-            </div> -->
-        </ng-template>
-        <ng-template #grid let-items>
-            <!-- <div class="grid grid-nogutter card m-3 border-1 surface-border">
-                    <div class="col-12 md:col-4" *ngfor="let items of items">
-                    <div class="flex flex-wrap gap-2 align-items-center justify-content-between mb-2">
-                        <div class="flex align-items-center">
-                            <i class="pi pi-tag mr-2"></i>
-                            <span class="font-semibold">{{items.category}}</span>
-                        </div>
-                        <span [class]="'product-badge status-' + items.inventoryStatus.toLowerCase()">{{items.inventoryStatus}}</span>
-                    </div>
-                    <div class="flex flex-column align-items-center text-center mb-3">
-                        <img [src]="items.image" [alt]="items.title" class="w-9 shadow-2 my-3 mx-0"/>
-                        <div class="text-2xl font-bold">{{items.title}}</div>
-                        <div class="mb-3">{{items.description}}</div>
-                        <p-rating [ngModel]="product.rating" [readonly]="true" [cancel]="false"></p-rating>
-                    </div>
-                    <div class="flex align-items-center justify-content-between">
-                        <span class="text-2xl font-semibold">${{items.price}}</span>
-                        <p-button icon="pi pi-shopping-cart" [disabled]="items.inventoryStatus === 'OUTOFSTOCK'"></p-button>
-                    </div>
-                </div>
-            </div> -->
+<div class="p-5 px-4 mx-7" style="margin: 10px auto;background-color:var(--products-page-background); ">
+    <div class="banner">
+        <div class="h-20rem w-full text-white banner-layover" style="opacity: 0.85;padding: 100px 200px;">
+            <h1 class="text-white overflow-hidden">
+                Discover the Beauty of Products In Our WebSite.
+            </h1>
+        </div>
+    </div>
+    <div class="flex flex-wrap justify-content-between align-items-center mx-7 my-2">
+        <div class="mt-5 -mb-3">
+            <h3>Choose the product best suits you</h3>
+        </div>
+        <div class="flex gap-2 mt-5 -mb-3">
+            <p-select [options]="categories" [(ngModel)]="selectedCategory" [showClear]="true"
+              optionLabel="name" optionValue="code" placeholder="Select a Category" class="w-full md:w-19rem" [style]="{
+                'background':'var(--products-page-background)','border':'2px solid black'}"
+             (ngModelChange)="ngModelChange($event)" (onClear)="onClear($event)"/>
+            <!-- <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input class="text-primary w-23rem"
+                [(ngModel)]="query"
+                (keydown)="search($event)"
+                type="text" pInputText />
+            </span>
+             <a href="javascript:void(0);" class="text-primary cursor-pointer" (click)="clearSearch()"
+              *ngIf="query != '' && query != null && query != undefined">
+              <i class="pi pi-times"></i>
+              </a> -->
     
-        <!-- <div class="p-5 px-7 my-4">
-            <div class="text-900 font-medium text-4xl text-center mb-6">Popular Products</div>
-            <p class="mt-0 p-0 mb-5 text-700 text-2xl">Exclusive Selection</p>
-            
-        </div> -->
-         
+            </div>
+        </div>
+        <hr class="mx-7"/>
+    <p-dataview #dv layout="grid" [value]="products()" [rows]="8" [paginator]="true" paginatorStyleClass="mx-7" emptyMessage="No Data Found">
+        
+        <ng-template #grid let-items>
+
         <div class="grid -mt-3 -ml-3 -mr-3  mx-7">
             <div class="col-12 md:col-6 lg:col-4 xl:col-3 hover-y-5" *ngFor="let product of items ; let i = index">
                 <div class="p-2">
-                    <div class="shadow-5 dark:shadow-8 p-4 hover:shadow-5 surface-ground border-round-2xl">
+                    
+                    <!-- shadow-5 dark:shadow-8 border p-4 hover:shadow-5 surface-card border-round-2xl -->
+                    <div class="shadow-5 p-4 hover:shadow-5 surface-card border-round-2xl">
                         <div class="relative mb-3">
                             <span class="surface-card text-900 shadow-2 px-3 py-2 absolute" style="border-radius: 1.5rem; left: 1rem; top: 1rem">{{product.category}}</span>
-                            <img [src]="product.image" class="w-full shadow-4 lg:h-19rem md:h-14rem sm:h-19rem border-round-xl" />
+                            <img [src]="product?.image" class="w-full lg:h-19rem md:h-14rem sm:h-19rem border-round-xl" />
                         </div>
                         <div class="flex justify-content-between h-3rem align-items-center gap-1 p-1 mb-3 text-left overflow-hidden">
                             <span class="text-900 font-medium text-xl h-4rem mt-2 overflow-hidden">{{product.title}}</span>
                             <span class="white-space-nowrap">
                                 <i class="pi pi-star-fill mr-1" style="color: darkkhaki"></i>
-                                <span class="font-medium">{{product.rating.rate}}</span>
+                                <span class="font-medium">{{product.rating?.rate}}</span>
                             </span>
                         </div>
                         <!-- <div class="bg-gray-900 mt-0 mb-3 text-700 w-16-rem h-4rem line-height-2 overflow-hidden">
@@ -123,6 +67,40 @@
         </div>
     
         </ng-template>
+        <ng-template #emptymessage>
+            <div class="flex align-items-center justify-content-center mt-4 h-25rem">
+                <img src="picture/no-data-found.jpg"  />
+            </div>
+            <!-- <h5 class="text-center">No Data Found</h5> -->
+            <p class="text-lg font-semibold text-center">No Data Found</p>
+        </ng-template>
     </p-dataview>
 </div>
 
+<ng-template #header>
+    <div class="flex flex-wrap justify-content-between align-items-center -ml-3 -mr-3  mx-7 mb-3">
+        <div class="">
+            <h4>Balance Sheet List</h4>
+            <p>This is the paged list of Balance Sheet in the system.</p>
+            <!-- <p-select [options]="categories" [(ngModel)]="selectedCategory"
+             optionLabel="name" placeholder="Select a City" class="w-full md:w-18rem" /> -->
+        </div>
+        <div class="flex gap-2">
+          <div class="text-end mb-2">
+
+            </div>
+            <!-- <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input class="text-primary w-23rem"
+                [(ngModel)]="query"
+                (keydown)="search($event)"
+                type="text" pInputText />
+            </span>
+             <a href="javascript:void(0);" class="text-primary cursor-pointer" (click)="clearSearch()"
+              *ngIf="query != '' && query != null && query != undefined">
+              <i class="pi pi-times"></i>
+              </a> -->
+    
+            </div>
+        </div>
+</ng-template>
