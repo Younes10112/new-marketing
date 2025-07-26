@@ -19,6 +19,11 @@
     &:not(.p-disabled).p-focus {
       border-color: var(--primary-color) !important;
     }
+    .p-select-option.p-select-option-selected{
+      background-color: var(--primary-color) !important;
+      color: var(--p-select-color) !important;
+      
+    }
   }
   .p-dataview {
     // .p-paginator-top {
