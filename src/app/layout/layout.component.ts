@@ -12,9 +12,9 @@ import { filter } from 'rxjs';
 @Component({
     selector: 'app-layout',
     standalone: true,
-    imports: [CommonModule, AppTopbar, FooterComponent, RouterModule, SpinnerComponent,ProgressBar],
+    imports: [CommonModule, AppTopbar, FooterComponent, RouterModule, SpinnerComponent],
     template: `
-    <p-progressbar *ngIf="visible" mode="indeterminate" [style]="{ height: '6px' ,position: 'fixed', top: '0', left: '0', right: '0','z-index': 9999}" color="var(--primary-color)" />
+    <!-- <p-progressbar *ngIf="visible" mode="indeterminate" [style]="{ height: '6px' ,position: 'fixed', top: '0', left: '0', right: '0','z-index': 9999}" color="var(--primary-color)" /> -->
     <app-topbar></app-topbar>
     <app-spinner *ngIf="navigation"></app-spinner>
     <router-outlet></router-outlet>
@@ -49,10 +49,10 @@ export class AppLayout implements OnInit{
     }, 10000);
     }
     ngOnInit(): void {
-        this.spinnerService.spinnerVisibility$.subscribe((value) => {
-            this.visible = value;
-            this.cdr.detectChanges(); // Trigger change detection
-        });
+        // this.spinnerService.spinnerVisibility$.subscribe((value) => {
+        //     this.visible = value;
+        //     this.cdr.detectChanges(); // Trigger change detection
+        // });
     }
     // ngAfterViewInit(): void {
     //     this.spinnerService.spinnerVisibility$.subscribe((value) => {

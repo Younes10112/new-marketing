@@ -36,7 +36,7 @@ export class ApiService {
       )
       .pipe(
         catchError<any, any>((response: any) => {
-          return throwError(response.error);
+          return throwError(response);
         })
       );
   }

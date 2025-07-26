@@ -37,6 +37,8 @@ import { Tag } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
 import { Breadcrumb } from 'primeng/breadcrumb';
 import { Select } from 'primeng/select';
+import { ToastModule } from 'primeng/toast';
+import { PasswordModule } from 'primeng/password';
 @NgModule({
   declarations: [],
   imports: [
@@ -47,6 +49,11 @@ import { Select } from 'primeng/select';
     Breadcrumb,
     Select,
     FormsModule,
+    ButtonModule,
+    InputTextModule,
+    CheckboxModule,
+    ToastModule,
+    PasswordModule 
     // TableModule,
     // MessagesModule,
     // MessageModule,
@@ -85,6 +92,10 @@ import { Select } from 'primeng/select';
     Tag,
     Breadcrumb,
     Select,
+    InputTextModule,
+    CheckboxModule,
+    ToastModule,
+    PasswordModule
   ],
 })
 export class SharedModule {}

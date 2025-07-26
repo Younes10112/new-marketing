@@ -3,6 +3,7 @@
     <app-home></app-home>
     <app-footer></app-footer> -->
     <!-- <app-layout></app-layout> -->
+    <p-progressbar *ngIf="visible" mode="indeterminate" [style]="{ height: '6px' ,position: 'fixed', top: '0', left: '0', right: '0','z-index': 9999}" color="var(--primary-color)" />
     <router-outlet></router-outlet>
 </div>
 

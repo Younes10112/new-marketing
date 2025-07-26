@@ -1,0 +1,31 @@
+<div class="h-screen overflow-auto flex align-items-center justify-content-center border-round bg-no-repeat"
+ style="background-image: url('/picture/banner/banner.jpeg'); background-size: cover; background-position: center;"
+  >
+ <div class="card border-round-2xl opacity-90 md:w-4 p-6 md:p-8 md:m-7 sm:m-3">
+    <div class="mb-3">
+        <!-- <img src="assets/demo/images/blocks/logos/hyper.svg" alt="Image" height="50" class="mb-3"> -->
+        <div class="text-900 text-3xl text-center font-medium mb-3">Welcome Back</div>
+        <span class="block text-600 font-medium text-center mr-2">Sign in to continue to Steex.</span>
+        <!-- <span class="text-600 font-medium mr-2">Don't have an account?</span> -->
+        <!-- <a class="font-medium no-underline text-blue-500 cursor-pointer">Create today!</a> -->
+    </div>
+    <div>
+        <label for="email2" class="block text-900 font-medium mb-2">Email</label>
+        <input id="email2" type="text" [(ngModel)]="logInObject.EmailId" placeholder="Email address" pInputText class="w-full mb-3 border-blue-300">
+
+        <label for="password2" class="block text-900 font-medium mb-2">Password</label>
+        <input id="password2" type="password" [(ngModel)]="logInObject.Password" placeholder="Password" pInputText class="w-full mb-3 border-blue-300">
+        <!-- <p-password [(ngModel)]="logInObject.Password" placeholder="Password" styleClass="w-full mb-3 border-blue-300"  [toggleMask]="true" /> -->
+        <div class="flex align-items-center justify-content-between mb-4">
+            <div class="flex align-items-center">
+                <p-checkbox id="rememberme" [binary]="true" styleClass="mr-2"></p-checkbox>
+                <label for="rememberme2">Remember me</label>
+            </div>
+            <a class="font-medium no-underline ml-2 text-blue-500 text-right cursor-pointer">Forgot password?</a>
+        </div>
+
+        <button pButton pRipple label="Sign In" (click)="logIn()" icon="pi pi-user" class="w-full"></button>
+    </div>
+</div>
+</div>
+<p-toast></p-toast>

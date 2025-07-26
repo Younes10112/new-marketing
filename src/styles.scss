@@ -11,10 +11,15 @@
     // transition: all 0.3s ease-in-out;
     &:hover,
     &:focus{
-        transform: translateY(-5px);
+        // transform: translateY(-5px);
+        transform: scale(1.05);
     }
   }
-
+  .p-select {
+    &:not(.p-disabled).p-focus {
+      border-color: var(--primary-color) !important;
+    }
+  }
   .p-dataview {
     // .p-paginator-top {
     //     border-width: $tableTopPaginatorBorderWidth;
@@ -47,7 +52,6 @@
         // border: $dataViewContentBorder;
         // padding: $dataViewContentPadding;
     }
-
     // &.p-dataview-list {
     //     .p-dataview-content {
     //         > .p-grid > div {
@@ -75,4 +79,9 @@
     // .p-dataview-emptymessage {
     //     padding: $panelContentPadding;
     // }
+    
 }
+
+// .p-select:not(.p-disabled):focus {
+//   border-color: gray;
+// }
